@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Purchases";
+}
+
+@model List<Spending>
+
+<div class="text-center">
+    <h1 class="display-4">Purchases</h1>
+    <br />
+    <hr />
+    <h3>Total Purchase Cost £@ViewBag.Purchases</h3>
+    <br />
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    ID
+                </th>  
+                <th>
+                    Cost
+                </th>
+                <th>
+                    Description
+                </th>
+                <th>
+                    Actions
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                foreach (var purchase in Model)
+                {
+                    <tr>
+                        <td>
+                            @purchase.Id
+                        </td>
+                        <td>
+                            @purchase.Value
+                        </td>
+                        <td>
+                            @purchase.Description
+                        </td>
+                        <td>
+                            <a asp-action="CrEdPurchases" asp-route-id="@purchase.Id">Edit</a>
+                            <a asp-action="DelPurchases" asp-route-id="@purchase.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+
